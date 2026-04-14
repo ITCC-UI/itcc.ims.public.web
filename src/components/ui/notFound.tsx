@@ -51,15 +51,15 @@ export const NotFound = () => {
 
         <blockquote className="max-w-xl mx-auto px-4 py-6 bg-gray-50 border-l-4 border-[#000080] rounded-r-lg">
           <p className="text-base text-gray-700 font-medium italic">
-            "Error Wey dey go foreign, wey go foreign, Oshey Error Boundary."
+            "Error wey wan go foreign.... e go jam Error Boundary 😂 ."
           </p>
           <cite className="text-lg text-gray-500 mt-1 block text-right">
-            — TLTechbender
+            — Bolarinwa Paul Ayomide
           </cite>
         </blockquote>
 
         <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed mt-5">
-          Oops! The page you're looking for seems to have wandered off campus.
+          Omooooo! The page you're looking for seems to have wandered off campus.
           It might have been moved, deleted, or perhaps it never existed.
         </p>
 
@@ -84,8 +84,9 @@ export const NotFound = () => {
             <span>Go Home</span>
           </Link>
 
-          <Link
-            to="/ims/"
+          <a
+            href="https://itcc-ims-app.onrender.com/"
+            target="_blank"
             className="inline-flex items-center gap-2 px-8 py-4 bg-white text-[#000080] border-2 border-[#000080] rounded-xl font-semibold hover:bg-gray-50 transition-all duration-300 hover:scale-105 uppercase tracking-wide"
           >
             <svg
@@ -102,7 +103,7 @@ export const NotFound = () => {
               />
             </svg>
             <span>Student Portal</span>
-          </Link>
+          </a>
         </div>
 
         <div className="bg-gray-100 rounded-2xl p-8 max-w-2xl mx-auto">
@@ -137,12 +138,6 @@ export const NotFound = () => {
               className="text-gray-700 hover:text-[#000080] transition-colors duration-200 font-medium"
             >
               Developers
-            </Link>
-            <Link
-              to="/staff/"
-              className="text-gray-700 hover:text-[#000080] transition-colors duration-200 font-medium"
-            >
-              Staff Portal
             </Link>
           </div>
         </div>

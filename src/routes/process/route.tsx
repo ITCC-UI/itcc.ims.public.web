@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { env } from '../../../env'
 
 export const Route = createFileRoute('/process')({
   component: Process,
@@ -60,65 +61,7 @@ export const Route = createFileRoute('/process')({
   }),
 })
 
-import { env } from 'env'
-
-export function meta() {
-  return [
-    {
-      title: 'SIWES Process & Training Guide - ITCC UI | University of Ibadan',
-    },
-    {
-      name: 'description',
-      content:
-        'Complete guide to SIWES and SWEP industrial training process at University of Ibadan. Learn about registration, placement, required documents, assessment breakdown (Work Report 20%, Presentation 30%, Evaluation 25%), and training modules (8, 12, 24 weeks).',
-    },
-    {
-      property: 'og:title',
-      content: 'SIWES Training Process - Complete Student Guide | ITCC UI',
-    },
-    {
-      property: 'og:description',
-      content:
-        'Step-by-step guide for UI students: Registration, placement, document collection, training phases, and assessment. Three modules available: SWEP (8 weeks), SIWES (12/24 weeks).',
-    },
-    {
-      property: 'og:image',
-      content: '/og-process.jpg',
-    },
-    {
-      property: 'og:url',
-      content: 'https://itcc.ui.edu.ng/process',
-    },
-    {
-      property: 'og:type',
-      content: 'website',
-    },
-    {
-      name: 'twitter:card',
-      content: 'summary_large_image',
-    },
-    {
-      name: 'twitter:title',
-      content: 'SIWES Process Guide - ITCC University of Ibadan',
-    },
-    {
-      name: 'twitter:description',
-      content:
-        'Complete SIWES training process: Registration, placement, documents, assessment. Learn the step-by-step journey from start to seminar presentation.',
-    },
-    {
-      name: 'twitter:image',
-      content: '/og-process.jpg',
-    },
-    {
-      name: 'keywords',
-      content:
-        'SIWES process, SWEP process, industrial training steps, SIWES registration, placement letter, log book, work report, seminar presentation, SIWES assessment, training modules, 8 weeks SWEP, 12 weeks SIWES, 24 weeks SIWES, ITF Form 8, SCAF form, University of Ibadan SIWES guide, industrial attachment process',
-    },
-  ]
-}
-
- function Process() {
+function Process() {
   return (
     <div>
       <section
@@ -705,7 +648,7 @@ export function meta() {
             <div className="relative order-2 lg:order-1">
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white transform hover:scale-[1.02] transition-transform duration-300">
                 <img
-                  src='/assessment.webp'
+                  src="/assessment.webp"
                   alt="Assessment Process"
                   className="w-full h-auto object-cover"
                 />
@@ -743,7 +686,7 @@ export function meta() {
                       <div className="w-10 h-10 rounded-lg bg-[#000080]/10 flex items-center justify-center text-[#000080] font-bold">
                         1
                       </div>
-                      <h5 className="font-bold text-gray-900">Work Report</h5>
+                      <h5 className="font-bold text-gray-900">Work Report Grading</h5>
                     </div>
                     <span className="text-2xl font-bold text-[#000080]">
                       20%
@@ -829,7 +772,7 @@ export function meta() {
                       <div className="w-10 h-10 rounded-lg bg-[#000080]/10 flex items-center justify-center text-[#000080] font-bold">
                         5
                       </div>
-                      <h5 className="font-bold text-gray-900">Logbook</h5>
+                      <h5 className="font-bold text-gray-900">Logbook Entries</h5>
                     </div>
                     <span className="text-2xl font-bold text-[#000080]">
                       10%

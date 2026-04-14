@@ -1,35 +1,54 @@
 import { Link } from '@tanstack/react-router'
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { BiChevronDown } from 'react-icons/bi'
 import {
   FaFacebook,
   FaLinkedin,
   FaRegMessage,
   FaYoutube,
+  FaGithub,
+  FaXTwitter,
+  FaInstagram,
 } from 'react-icons/fa6'
+import { env } from '../../../env'
 
 const SOCIALS = [
-  {
-    link: 'https://github.com/TLTechbender',
+  env.SOCIAL_FACEBOOK && {
+    link: env.SOCIAL_FACEBOOK,
     icon: FaFacebook,
     name: 'facebook',
   },
-  {
-    link: 'https://github.com/TLTechbender',
+  env.SOCIAL_TWITTER && {
+    link: env.SOCIAL_TWITTER,
+    icon: FaXTwitter,
+    name: 'twitter',
+  },
+  env.SOCIAL_INSTAGRAM && {
+    link: env.SOCIAL_INSTAGRAM,
+    icon: FaInstagram,
+    name: 'instagram',
+  },
+  env.SOCIAL_YOUTUBE && {
+    link: env.SOCIAL_YOUTUBE,
     icon: FaYoutube,
     name: 'youtube',
   },
-  {
-    link: 'https://github.com/TLTechbender',
-    icon: FaRegMessage,
-    name: 'email',
-  },
-  {
-    link: 'https://github.com/TLTechbender',
+  env.SOCIAL_LINKEDIN && {
+    link: env.SOCIAL_LINKEDIN,
     icon: FaLinkedin,
     name: 'linkedin',
   },
-]
+  env.SOCIAL_GITHUB && {
+    link: env.SOCIAL_GITHUB,
+    icon: FaGithub,
+    name: 'github',
+  },
+  env.SOCIAL_EMAIL && {
+    link: env.SOCIAL_EMAIL,
+    icon: FaRegMessage,
+    name: 'email',
+  },
+].filter(Boolean) as { link: string; icon: typeof FaFacebook; name: string }[]
 
 const NAVLINKS = [
   {
@@ -59,9 +78,9 @@ const NAVLINKS = [
 ]
 
 const PORTALS = [
-  { name: 'student portal', href: '/ims/' },
-  { name: 'staff portal', href: '/staff/' },
-  { name: 'departments portal', href: '/departments/' },
+  { name: 'student portal', href: env.STUDENT_PORTAL_URL },
+  { name: 'staff portal', href: env.STAFF_PORTAL_URL },
+  { name: 'departments portal', href: env.DEPARTMENT_PORTAL_URL },
 ]
 
 const SocialsDropDown = () => {
@@ -100,6 +119,51 @@ const SocialsDropDown = () => {
                 >
                   <Icon className="text-lg group-hover:scale-110 transition-transform duration-200" />
                   <span className="capitalize">{social.name}</span>
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
+const PortalsDropDown = () => {
+  const [isDropDownOpen, setIsDropDownOpen] = useState(false)
+
+  return (
+    <div className="relative">
+      <button
+        onClick={() => setIsDropDownOpen(!isDropDownOpen)}
+        className="flex items-center gap-1 cursor-pointer group"
+      >
+        <h3 className="uppercase italic text-xl font-bold underline underline-offset-2 group-hover:text-[#000080] transition-all duration-300">
+          Portals
+        </h3>
+
+        <BiChevronDown
+          className={`text-gray-600 text-xl transition-all duration-300 group-hover:text-[#000080]
+            ${isDropDownOpen ? 'rotate-180' : ''}`}
+        />
+      </button>
+
+      <div
+        className={`absolute top-full -left-24 px-2 py-3 mt-2 bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 ease-in-out z-50
+          ${isDropDownOpen ? 'max-h-96 opacity-100 visible' : 'max-h-0 opacity-0 invisible'}`}
+      >
+        <ul className="py-2 min-w-50">
+          {PORTALS.map((portal) => {
+            return (
+              <li key={portal.name}>
+                <a
+                  href={portal.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="uppercase p-2 italic text-sm font-bold text-gray-800 hover:text-[#000080] transition-all duration-300 hover:scale-105 inline-block relative
+              after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#000080] after:transition-all after:duration-300 hover:after:w-full"
+                >
+                  <span className="capitalize">{portal.name}</span>
                 </a>
               </li>
             )
@@ -192,7 +256,7 @@ export const Navbar = () => {
                 <Link
                   to={link.href}
                   activeProps={{
-                    className: 'text-[#000080] after:w-full ',
+                    className: 'text-[#000080]! after:w-full ',
                   }}
                   className="capitalize text-sm font-semibold text-gray-700 transition-all duration-300 hover:text-[#000080] hover:scale-105 inline-block relative
                   after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#000080] after:transition-all after:duration-300 hover:after:w-full'
@@ -225,7 +289,7 @@ export const Navbar = () => {
                 <Link
                   to={link.href}
                   activeProps={{
-                    className: 'text-[#000080] after:w-full ',
+                    className: 'text-[#000080]! after:w-full ',
                   }}
                   className="capitalize text-sm font-semibold text-gray-700 transition-all duration-300 hover:text-[#000080] hover:scale-105 inline-block relative
                   after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#000080] after:transition-all after:duration-300 hover:after:w-full'
@@ -239,16 +303,7 @@ export const Navbar = () => {
         </div>
 
         <div className="hidden lg:flex flex-col items-end gap-1 shrink-0">
-          {PORTALS.map((portal) => (
-            <Link
-              key={portal.name}
-              to={portal.href}
-              className="uppercase italic text-sm font-bold text-gray-800 hover:text-[#000080] transition-all duration-300 hover:scale-105 inline-block relative
-              after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#000080] after:transition-all after:duration-300 hover:after:w-full"
-            >
-              {portal.name}
-            </Link>
-          ))}
+          <PortalsDropDown />
         </div>
 
         <AnimatedMenuButton
@@ -268,7 +323,7 @@ export const Navbar = () => {
                 <Link
                   to={link.href}
                   activeProps={{
-                    className: 'text-[#000080] underline underline-offset-4',
+                    className: 'text-[#000080]! underline underline-offset-4',
                   }}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="block capitalize text-base font-semibold transition-all duration-200 py-2 hover:translate-x-2 text-gray-700 hover:text-[#000080]"

@@ -1,71 +1,68 @@
-import { NotFound } from '@/components/ui';
+import { NotFound } from '@/components/ui'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { env } from 'env';
-import React, { useState } from 'react';
+import { env } from '../../env'
+import React, { useState } from 'react'
 
 export const Route = createFileRoute('/')({
   component: Home,
-  head: () =>  ({
+  head: () => ({
     meta: [
-    {
-      title:
-        'ITCC UI - Industrial Training Coordination Centre | University of Ibadan',
-    },
-    {
-      name: 'description',
-      content:
-        'Official portal for SIWES and SWEP industrial training at University of Ibadan. Connecting 70,000+ students with 3,000+ industry partners since 1972. Start your industrial experience today.',
-    },
-    {
-      property: 'og:title',
-      content: 'ITCC UI - Start Your Industrial Experience',
-    },
-    {
-      property: 'og:description',
-      content:
-        'Empowering UI students through SIWES and SWEP programmes. Quality education, hands-on training, and industry-ready skills for the future.',
-    },
-    {
-      property: 'og:image',
-      content: '/students.webp',
-    },
-    {
-      property: 'og:url',
-      content: env.PUBLIC_SITE_URL,
-    },
-    {
-      property: 'og:type',
-      content: 'website',
-    },
-    {
-      name: 'twitter:card',
-      content: 'summary_large_image',
-    },
-    {
-      name: 'twitter:title',
-      content: 'ITCC UI - Industrial Training Coordination Centre',
-    },
-    {
-      name: 'twitter:description',
-      content:
-        'Official SIWES and SWEP portal for University of Ibadan students. 70,000+ students trained since 1972.',
-    },
-    {
-      name: 'twitter:image',
-      content: '/students.webp',
-    },
-    {
-      name: 'keywords',
-      content:
-        'SIWES, SWEP, University of Ibadan, UI, industrial training, student work experience, ITCC, internship, Nigeria, ITF, industrial attachment, UI DLC, UI Regular',
-    },
-  ]
+      {
+        title:
+          'ITCC UI - Industrial Training Coordination Centre | University of Ibadan',
+      },
+      {
+        name: 'description',
+        content:
+          'Official portal for SIWES and SWEP industrial training at University of Ibadan. Connecting 70,000+ students with 3,000+ industry partners since 1972. Start your industrial experience today.',
+      },
+      {
+        property: 'og:title',
+        content: 'ITCC UI - Start Your Industrial Experience',
+      },
+      {
+        property: 'og:description',
+        content:
+          'Empowering UI students through SIWES and SWEP programmes. Quality education, hands-on training, and industry-ready skills for the future.',
+      },
+      {
+        property: 'og:image',
+        content: '/students.webp',
+      },
+      {
+        property: 'og:url',
+        content: env.PUBLIC_SITE_URL,
+      },
+      {
+        property: 'og:type',
+        content: 'website',
+      },
+      {
+        name: 'twitter:card',
+        content: 'summary_large_image',
+      },
+      {
+        name: 'twitter:title',
+        content: 'ITCC UI - Industrial Training Coordination Centre',
+      },
+      {
+        name: 'twitter:description',
+        content:
+          'Official SIWES and SWEP portal for University of Ibadan students. 70,000+ students trained since 1972.',
+      },
+      {
+        name: 'twitter:image',
+        content: '/students.webp',
+      },
+      {
+        name: 'keywords',
+        content:
+          'SIWES, SWEP, University of Ibadan, UI, industrial training, student work experience, ITCC, internship, Nigeria, ITF, industrial attachment, UI DLC, UI Regular',
+      },
+    ],
   }),
-  notFoundComponent: NotFound
+  notFoundComponent: NotFound,
 })
-
-
-
 
 const RotatingLogo = ({ src, alt = 'Logo' }: { src: string; alt: string }) => {
   return (
@@ -96,8 +93,9 @@ const RotatingLogo = ({ src, alt = 'Logo' }: { src: string; alt: string }) => {
   )
 }
 
- function Home() {
+function Home() {
   const [open, setOpen] = useState<'swep' | 'siwes' | null>(null)
+
   return (
     <div className="mt-32 ">
       <section className="max-w-7xl mx-auto px-3" id="hero">
@@ -539,7 +537,7 @@ const RotatingLogo = ({ src, alt = 'Logo' }: { src: string; alt: string }) => {
               </p>
 
               <div className="mt-12 text-center">
-                <div className="inline-flex items-center gap-3 rounded-full bg-gray-100 px-6 py-3">
+                <div className="flex flex-wrap justify-center items-center gap-3 rounded-full bg-gray-100 px-6 py-3 md:w-fit md:mx-auto">
                   <span className="text-sm font-medium text-gray-700">
                     Academic Learning
                   </span>
@@ -567,100 +565,122 @@ const RotatingLogo = ({ src, alt = 'Logo' }: { src: string; alt: string }) => {
               </div>
             </div>
 
-            <div className="py-12 lg:py-20">
-              <div className="grid grid-cols-2 gap-4 lg:hidden">
-                <div className="overflow-hidden rounded-2xl">
-                  <img
-                    src="/itStudents.jpg"
-                    alt="Students training"
-                    className="w-full h-48 object-cover object-top"
-                  />
-                </div>
-                <div className="overflow-hidden rounded-2xl">
-                  <img
-                    src="/itStudentPresenting.jpg"
-                    alt="Students presenting"
-                    className="w-full h-48 object-cover object-top"
-                  />
-                </div>
-                <div className="overflow-hidden rounded-2xl">
-                  <img
-                    src="/manAtWork.jpg"
-                    alt="..."
-                    className="w-full h-48 object-cover object-top"
-                  />
-                </div>
-                <div className="overflow-hidden rounded-2xl">
-                  <img
-                    src="/manAtWork2.jpg"
-                    alt="..."
-                    className="w-full h-48 object-cover object-top"
-                  />
-                </div>
-                <div className="overflow-hidden rounded-2xl">
-                  <img
-                    src="/manAtWork3.jpg"
-                    alt="..."
-                    className="w-full h-48 object-cover object-top"
-                  />
-                </div>
-                <div className="overflow-hidden rounded-2xl">
-                  <img
-                    src="/manAtWork4.jpg"
-                    alt="..."
-                    className="w-full h-48 object-cover object-top"
-                  />
-                </div>
+            <div className="lg:hidden grid grid-cols-12 grid-rows-6 gap-2 h-[600px]">
+              <div className="col-span-7 row-span-3 overflow-hidden rounded-2xl">
+                <img
+                  src="/itStudents.webp"
+                  alt="Students training"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="col-span-5 row-span-2 overflow-hidden rounded-2xl">
+                <img
+                  src="/itStudentPresenting.jpg"
+                  alt="Students presenting"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="col-span-5 row-span-1 overflow-hidden rounded-2xl">
+                <img
+                  src="/manAtWork.webp"
+                  alt="Man at work"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="col-span-4 row-span-2 overflow-hidden rounded-2xl">
+                <img
+                  src="/manAtWork2.webp"
+                  alt="Man at work"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="col-span-4 row-span-2 overflow-hidden rounded-2xl">
+                <img
+                  src="/manAtWork3.webp"
+                  alt="Man at work"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="col-span-4 row-span-2 overflow-hidden rounded-2xl">
+                <img
+                  src="/manAtWork4.jpg"
+                  alt="Man at work"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="col-span-6 row-span-1 overflow-hidden rounded-2xl">
+                <img
+                  src="/manAtWork5.webp"
+                  alt="Man at work"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="col-span-6 row-span-1 overflow-hidden rounded-2xl">
+                <img
+                  src="/manAtWork6.webp"
+                  alt="Man at work"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            </div>
+
+            <div className="hidden lg:grid grid-cols-12 grid-rows-5 gap-3 h-[700px]">
+              <div className="col-span-3 row-span-2 overflow-hidden rounded-2xl">
+                <img
+                  src="/itStudents.webp"
+                  alt="Students training"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="col-span-6 row-span-3 overflow-hidden rounded-2xl">
+                <img
+                  src="/manAtWork6.webp"
+                  alt="Man at work"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="col-span-3 row-span-2 overflow-hidden rounded-2xl">
+                <img
+                  src="/itStudentPresenting.jpg"
+                  alt="Students presenting"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="col-span-3 row-span-1 overflow-hidden rounded-2xl">
+                <img
+                  src="/manAtWork2.webp"
+                  alt="Man at work"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
               </div>
 
-              <div className="hidden lg:block relative h-150 left-5 lg:left-10 max-w-6xl mx-auto">
-                <div className="absolute left-[10%] top-0 w-64 h-64 rotate-45 overflow-hidden rounded-3xl shadow-2xl">
-                  <img
-                    src="/itStudents.jpg"
-                    alt="Students training"
-                    className="-rotate-45 scale-150 h-full w-full object-cover object-top origin-center"
-                  />
-                </div>
-
-                <div className="absolute left-[45%] top-[5%] w-64 h-64 rotate-45 overflow-hidden rounded-3xl shadow-2xl z-10">
-                  <img
-                    src="/itStudentPresenting.jpg"
-                    alt="Students presenting"
-                    className="-rotate-45 scale-150 h-full w-full object-cover object-top origin-center"
-                  />
-                </div>
-
-                <div className="absolute left-[25%] top-[35%] w-64 h-64 rotate-45 overflow-hidden rounded-3xl shadow-2xl">
-                  <img
-                    src="/manAtWork.jpg"
-                    alt="..."
-                    className="-rotate-45 scale-150 h-full w-full object-cover object-top origin-center"
-                  />
-                </div>
-
-                <div className="absolute right-[15%] top-[40%] w-64 h-64 rotate-45 overflow-hidden rounded-3xl shadow-2xl z-10">
-                  <img
-                    src="/manAtWork2.jpg"
-                    alt="..."
-                    className="-rotate-45 scale-150 h-full w-full object-cover object-top origin-center"
-                  />
-                </div>
-
-                <div className="absolute left-[1%] bottom-0 w-64 h-64 rotate-45 overflow-hidden rounded-3xl shadow-2xl">
-                  <img
-                    src="/manAtWork3.jpg"
-                    alt="..."
-                    className="-rotate-45 scale-150 h-full w-full object-cover object-top origin-center"
-                  />
-                </div>
-
-                <div className="absolute right-[36%] -bottom-[14%] w-64 h-64 rotate-45 overflow-hidden rounded-3xl shadow-2xl z-10">
-                  <img
-                    src="/manAtWork4.jpg"
-                    alt="..."
-                    className="-rotate-45 scale-150 h-full w-full object-cover object-top origin-center"
-                  />
-                </div>
+              <div className="col-span-3 row-span-3 overflow-hidden rounded-2xl">
+                <img
+                  src="/manAtWork3.webp"
+                  alt="Man at work"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="col-span-4 row-span-2 overflow-hidden rounded-2xl">
+                <img
+                  src="/manAtWork4.webp"
+                  alt="Man at work"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="col-span-2 row-span-2 overflow-hidden rounded-2xl">
+                <img
+                  src="/manAtWork5.webp"
+                  alt="Man at work"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="col-span-3 row-span-2 overflow-hidden rounded-2xl">
+                <img
+                  src="/manAtWork.webp"
+                  alt="Man at work"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
               </div>
             </div>
           </div>
@@ -727,9 +747,11 @@ const RotatingLogo = ({ src, alt = 'Logo' }: { src: string; alt: string }) => {
                   </div>
                 </div>
 
-                <Link
-                  to={'/ims/'}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#000080] text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                <a
+                  href={env.STUDENT_PORTAL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#000080] ..."
                 >
                   <span>Experience the Portal</span>
                   <svg
@@ -745,7 +767,7 @@ const RotatingLogo = ({ src, alt = 'Logo' }: { src: string; alt: string }) => {
                       d="M13 7l5 5m0 0l-5 5m5-5H6"
                     />
                   </svg>
-                </Link>
+                </a>
 
                 <p className="mt-8 text-sm italic text-gray-500 border-l-4 border-[#000080] pl-4">
                   "Building efficient systems. Supporting students.
@@ -756,7 +778,7 @@ const RotatingLogo = ({ src, alt = 'Logo' }: { src: string; alt: string }) => {
               <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
                 <div className="relative group">
                   <img
-                    src='/iphone.webp'
+                    src="/iphone.webp"
                     alt="ITCC student portal interface"
                     className="h-full w-full object-cover rounded-4xl  bg-gray-200"
                     loading="lazy"
@@ -795,4 +817,3 @@ const RotatingLogo = ({ src, alt = 'Logo' }: { src: string; alt: string }) => {
     </div>
   )
 }
-

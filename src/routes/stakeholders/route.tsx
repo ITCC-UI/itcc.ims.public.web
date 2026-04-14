@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { env } from '../../../env'
 
 export const Route = createFileRoute('/stakeholders')({
   component: Stakeholders,
@@ -28,7 +29,7 @@ export const Route = createFileRoute('/stakeholders')({
       },
       {
         property: 'og:url',
-        content: 'https://itcc.ui.edu.ng/stakeholders',
+        content: `${env.PUBLIC_SITE_URL}/stakeholders`,
       },
       {
         property: 'og:type',
@@ -101,10 +102,8 @@ function Stakeholders() {
               </div>
             </div>
 
-           
             <div className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none">
               <svg className="w-full h-full" viewBox="0 0 800 600">
-               
                 <line
                   x1="400"
                   y1="300"
@@ -150,9 +149,7 @@ function Stakeholders() {
           </div>
         </div>
 
-     
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-       
           <div className="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-[#000080]">
             <div className="flex items-start gap-4 mb-6">
               <div className="shrink-0 w-16 h-16 bg-linear-to-br from-red-100 to-red-200 rounded-xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300">
@@ -204,7 +201,6 @@ function Stakeholders() {
             </div>
           </div>
 
-    
           <div className="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-[#000080]">
             <div className="flex items-start gap-4 mb-6">
               <div className="shrink-0 w-16 h-16 bg-linear-to-br from-blue-100 to-blue-200 rounded-xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300">
@@ -263,7 +259,6 @@ function Stakeholders() {
             </div>
           </div>
 
-        
           <div className="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-[#000080]">
             <div className="flex items-start gap-4 mb-6">
               <div className="shrink-0 w-16 h-16 bg-linear-to-br from-purple-100 to-purple-200 rounded-xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300">
@@ -311,7 +306,6 @@ function Stakeholders() {
             </div>
           </div>
 
-          
           <div className="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-[#000080]">
             <div className="flex items-start gap-4 mb-6">
               <div className="shrink-0 w-16 h-16 bg-linear-to-br from-green-100 to-green-200 rounded-xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300">
@@ -370,7 +364,6 @@ function Stakeholders() {
             </div>
           </div>
 
-          
           <div className="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-[#000080]">
             <div className="flex items-start gap-4 mb-6">
               <div className="shrink-0 w-16 h-16 bg-linear-to-br from-orange-100 to-orange-200 rounded-xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300">
@@ -429,7 +422,6 @@ function Stakeholders() {
             </div>
           </div>
 
-     
           <div className="group bg-linear-to-br from-[#000080]/70 to-blue-600 rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 text-white">
             <div className="flex items-start gap-4 mb-6">
               <div className="shrink-0 w-16 h-16 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300">

@@ -21,11 +21,15 @@ export const Route = createRootRoute({
         rel: 'stylesheet',
         href: appCss,
       },
+      {
+        href: '/favicon.ico',
+        rel: 'icon',
+      },
     ],
   }),
 
   shellComponent: RootDocument,
-  notFoundComponent: NotFound
+  notFoundComponent: NotFound,
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
@@ -36,11 +40,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <Navbar />
-        <div className="overflow-y-scroll mt-3 min-h-screen">
-          
-
-        {children}
-         </div>
+        <div className="overflow-y-scroll mt-3 min-h-screen">{children}</div>
         <Footer />
         <TanStackDevtools
           config={{

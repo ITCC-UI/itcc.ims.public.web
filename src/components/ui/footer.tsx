@@ -1,35 +1,52 @@
-import React from 'react'
 import { Link } from '@tanstack/react-router'
-
+import { env } from '../../../env'
 import {
   FaFacebook,
   FaLinkedin,
   FaRegMessage,
   FaYoutube,
+  FaGithub,
+  FaXTwitter,
+  FaInstagram,
 } from 'react-icons/fa6'
 
 const SOCIALS = [
-  {
-    link: 'https://github.com/TLTechbender',
+  env.SOCIAL_FACEBOOK && {
+    link: env.SOCIAL_FACEBOOK,
     icon: FaFacebook,
     name: 'Facebook',
   },
-  {
-    link: 'https://github.com/TLTechbender',
+  env.SOCIAL_TWITTER && {
+    link: env.SOCIAL_TWITTER,
+    icon: FaXTwitter,
+    name: 'Twitter',
+  },
+  env.SOCIAL_INSTAGRAM && {
+    link: env.SOCIAL_INSTAGRAM,
+    icon: FaInstagram,
+    name: 'Instagram',
+  },
+  env.SOCIAL_YOUTUBE && {
+    link: env.SOCIAL_YOUTUBE,
     icon: FaYoutube,
     name: 'YouTube',
   },
-  {
-    link: 'https://github.com/TLTechbender',
-    icon: FaRegMessage,
-    name: 'Email',
-  },
-  {
-    link: 'https://github.com/TLTechbender',
+  env.SOCIAL_LINKEDIN && {
+    link: env.SOCIAL_LINKEDIN,
     icon: FaLinkedin,
     name: 'LinkedIn',
   },
-]
+  env.SOCIAL_GITHUB && {
+    link: env.SOCIAL_GITHUB,
+    icon: FaGithub,
+    name: 'GitHub',
+  },
+  env.SOCIAL_EMAIL && {
+    link: env.SOCIAL_EMAIL,
+    icon: FaRegMessage,
+    name: 'Email',
+  },
+].filter(Boolean) as { link: string; icon: typeof FaFacebook; name: string }[]
 
 const FOOTER_LINKS = {
   quickLinks: [
@@ -116,8 +133,10 @@ export const Footer = () => {
             </h4>
             <div className="space-y-4">
               <div className="text-sm text-gray-400 space-y-1">
-                <p className="text-white font-medium">ITCC UI</p>
-                <p>Ibadan 200132, Oyo</p>
+                <p className="text-white font-medium">{env.ITCC_NAME}</p>
+                {env.ITCC_ADDRESS && <p>{env.ITCC_ADDRESS}</p>}
+                {env.ITCC_EMAIL && <p>{env.ITCC_EMAIL}</p>}
+                {env.ITCC_PHONE && <p>{env.ITCC_PHONE}</p>}
               </div>
 
               <div className="flex gap-3 pt-2">
@@ -146,23 +165,6 @@ export const Footer = () => {
         <div className="max-w-7xl mx-auto px-6 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-3 text-sm text-gray-500">
             <p>© {copyrightYear} ITCC UI. All rights reserved.</p>
-
-            {/**There ain't not privacy policy and terms of service page, but would still leave it in here tho */}
-            <div className="flex gap-6">
-              <a
-                href="#"
-                className="hover:text-gray-300 transition-colors duration-300"
-              >
-                Privacy Policy
-              </a>
-
-              <a
-                href="#"
-                className="hover:text-gray-300 transition-colors duration-300"
-              >
-                Terms of Service
-              </a>
-            </div>
           </div>
         </div>
       </div>
