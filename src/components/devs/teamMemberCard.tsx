@@ -65,7 +65,6 @@ export const TeamMemberCard = ({
   const {
     name,
     portrait,
-    category,
     roles,
     contribution,
     personal_comment,

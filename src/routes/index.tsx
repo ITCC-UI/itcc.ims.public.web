@@ -1,66 +1,96 @@
 import { NotFound } from '@/components/ui'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
+import { useState } from 'react'
 import { env } from '../../env'
-import React, { useState } from 'react'
+import { SITE_CONFIG, generateBreadcrumbSchema } from '@/utils/seo'
 
 export const Route = createFileRoute('/')({
   component: Home,
-  head: () => ({
-    meta: [
-      {
-        title:
-          'ITCC UI - Industrial Training Coordination Centre | University of Ibadan',
-      },
-      {
-        name: 'description',
-        content:
-          'Official portal for SIWES and SWEP industrial training at University of Ibadan. Connecting 70,000+ students with 3,000+ industry partners since 1972. Start your industrial experience today.',
-      },
-      {
-        property: 'og:title',
-        content: 'ITCC UI - Start Your Industrial Experience',
-      },
-      {
-        property: 'og:description',
-        content:
-          'Empowering UI students through SIWES and SWEP programmes. Quality education, hands-on training, and industry-ready skills for the future.',
-      },
-      {
-        property: 'og:image',
-        content: '/students.webp',
-      },
-      {
-        property: 'og:url',
-        content: env.PUBLIC_SITE_URL,
-      },
-      {
-        property: 'og:type',
-        content: 'website',
-      },
-      {
-        name: 'twitter:card',
-        content: 'summary_large_image',
-      },
-      {
-        name: 'twitter:title',
-        content: 'ITCC UI - Industrial Training Coordination Centre',
-      },
-      {
-        name: 'twitter:description',
-        content:
-          'Official SIWES and SWEP portal for University of Ibadan students. 70,000+ students trained since 1972.',
-      },
-      {
-        name: 'twitter:image',
-        content: '/students.webp',
-      },
-      {
-        name: 'keywords',
-        content:
-          'SIWES, SWEP, University of Ibadan, UI, industrial training, student work experience, ITCC, internship, Nigeria, ITF, industrial attachment, UI DLC, UI Regular',
-      },
-    ],
-  }),
+  head: () => {
+    const breadcrumbSchema = generateBreadcrumbSchema([
+      { name: 'Home', url: '/' },
+    ])
+
+    return {
+      meta: [
+        {
+          title:
+            'ITCC UI - Industrial Training Coordination Centre | University of Ibadan',
+        },
+        {
+          name: 'description',
+          content:
+            'Official portal for SIWES and SWEP industrial training at University of Ibadan. Connecting 70,000+ students with 3,000+ industry partners since 1972. Start your industrial experience today.',
+        },
+        {
+          name: 'keywords',
+          content:
+            'SIWES, SWEP, University of Ibadan, UI, industrial training, student work experience, ITCC, internship, Nigeria, ITF, industrial attachment, UI DLC, UI Regular, SIWES registration, ITCC portal',
+        },
+        { name: 'author', content: SITE_CONFIG.name },
+        { name: 'robots', content: 'index, follow' },
+        {
+          property: 'og:title',
+          content: 'ITCC UI - Start Your Industrial Experience',
+        },
+        {
+          property: 'og:description',
+          content:
+            'Empowering UI students through SIWES and SWEP programmes. Quality education, hands-on training, and industry-ready skills for the future.',
+        },
+        { property: 'og:image', content: '/students.webp' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        {
+          property: 'og:image:alt',
+          content: 'ITCC UI - Industrial Training Coordination Centre',
+        },
+        { property: 'og:url', content: SITE_CONFIG.url },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:site_name', content: SITE_CONFIG.name },
+        { property: 'article:published_time', content: '2024-01-01' },
+        {
+          property: 'article:modified_time',
+          content: new Date().toISOString(),
+        },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        {
+          name: 'twitter:title',
+          content: 'ITCC UI - Industrial Training Coordination Centre',
+        },
+        {
+          name: 'twitter:description',
+          content:
+            'Official SIWES and SWEP portal for University of Ibadan students. 70,000+ students trained since 1972.',
+        },
+        { name: 'twitter:image', content: '/students.webp' },
+        { name: 'twitter:image:alt', content: 'ITCC UI Students' },
+      ],
+      links: [{ rel: 'canonical', href: SITE_CONFIG.url }],
+      scripts: [
+        {
+          type: 'application/ld+json',
+          children: JSON.stringify(breadcrumbSchema),
+        },
+        {
+          type: 'application/ld+json',
+          children: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            name: 'ITCC UI - Home',
+            description:
+              'Official SIWES and SWEP industrial training portal for University of Ibadan',
+            url: SITE_CONFIG.url,
+            isPartOf: {
+              '@type': 'WebSite',
+              name: SITE_CONFIG.name,
+              url: SITE_CONFIG.url,
+            },
+          }),
+        },
+      ],
+    }
+  },
   notFoundComponent: NotFound,
 })
 

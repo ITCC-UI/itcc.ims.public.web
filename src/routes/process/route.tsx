@@ -1,64 +1,91 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { env } from '../../../env'
+import { SITE_CONFIG, generateBreadcrumbSchema } from '@/utils/seo'
 
 export const Route = createFileRoute('/process')({
   component: Process,
-  head: () => ({
-    meta: [
-      {
-        title:
-          'SIWES Process & Training Guide - ITCC UI | University of Ibadan',
-      },
-      {
-        name: 'description',
-        content:
-          'Complete guide to SIWES and SWEP industrial training process at University of Ibadan. Learn about registration, placement, required documents, assessment breakdown (Work Report 20%, Presentation 30%, Evaluation 25%), and training modules (8, 12, 24 weeks).',
-      },
-      {
-        property: 'og:title',
-        content: 'SIWES Training Process - Complete Student Guide | ITCC UI',
-      },
-      {
-        property: 'og:description',
-        content:
-          'Step-by-step guide for UI students: Registration, placement, document collection, training phases, and assessment. Three modules available: SWEP (8 weeks), SIWES (12/24 weeks).',
-      },
-      {
-        property: 'og:image',
-        content: '/process.webp',
-      },
-      {
-        property: 'og:url',
-        content: `${env.PUBLIC_SITE_URL}/process`,
-      },
-      {
-        property: 'og:type',
-        content: 'website',
-      },
-      {
-        name: 'twitter:card',
-        content: 'summary_large_image',
-      },
-      {
-        name: 'twitter:title',
-        content: 'SIWES Process Guide - ITCC University of Ibadan',
-      },
-      {
-        name: 'twitter:description',
-        content:
-          'Complete SIWES training process: Registration, placement, documents, assessment. Learn the step-by-step journey from start to seminar presentation.',
-      },
-      {
-        name: 'twitter:image',
-        content: '/process.webp',
-      },
-      {
-        name: 'keywords',
-        content:
-          'SIWES process, SWEP process, industrial training steps, SIWES registration, placement letter, log book, work report, seminar presentation, SIWES assessment, training modules, 8 weeks SWEP, 12 weeks SIWES, 24 weeks SIWES, ITF Form 8, SCAF form, University of Ibadan SIWES guide, industrial attachment process',
-      },
-    ],
-  }),
+  head: () => {
+    const breadcrumbSchema = generateBreadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Process', url: '/process' },
+    ])
+
+    return {
+      meta: [
+        {
+          title:
+            'SIWES Process & Training Guide - ITCC UI | University of Ibadan',
+        },
+        {
+          name: 'description',
+          content:
+            'Complete guide to SIWES and SWEP industrial training process at University of Ibadan. Learn about registration, placement, required documents, assessment breakdown (Work Report 20%, Presentation 30%, Evaluation 25%), and training modules (8, 12, 24 weeks).',
+        },
+        {
+          name: 'keywords',
+          content:
+            'SIWES process, SWEP process, industrial training steps, SIWES registration, placement letter, log book, work report, seminar presentation, SIWES assessment, training modules, 8 weeks SWEP, 12 weeks SIWES, 24 weeks SIWES, ITF Form 8, SCAF form, University of Ibadan SIWES guide, industrial attachment process',
+        },
+        {
+          property: 'og:title',
+          content: 'SIWES Training Process - Complete Student Guide | ITCC UI',
+        },
+        {
+          property: 'og:description',
+          content:
+            'Step-by-step guide for UI students: Registration, placement, document collection, training phases, and assessment. Three modules available: SWEP (8 weeks), SIWES (12/24 weeks).',
+        },
+        { property: 'og:image', content: '/process.webp' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: 'SIWES Training Process' },
+        { property: 'og:url', content: `${SITE_CONFIG.url}/process` },
+        { property: 'og:type', content: 'article' },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        {
+          name: 'twitter:title',
+          content: 'SIWES Process Guide - ITCC University of Ibadan',
+        },
+        {
+          name: 'twitter:description',
+          content:
+            'Complete SIWES training process: Registration, placement, documents, assessment. Learn the step-by-step journey from start to seminar presentation.',
+        },
+        { name: 'twitter:image', content: '/process.webp' },
+      ],
+      links: [{ rel: 'canonical', href: `${SITE_CONFIG.url}/process` }],
+      scripts: [
+        {
+          type: 'application/ld+json',
+          children: JSON.stringify(breadcrumbSchema),
+        },
+        {
+          type: 'application/ld+json',
+          children: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: 'SIWES Process & Training Guide',
+            description:
+              'Complete guide to SIWES and SWEP industrial training at University of Ibadan',
+            image: '/process.webp',
+            author: {
+              '@type': 'Organization',
+              name: SITE_CONFIG.name,
+            },
+            publisher: {
+              '@type': 'Organization',
+              name: SITE_CONFIG.name,
+              logo: {
+                '@type': 'ImageObject',
+                url: `${SITE_CONFIG.url}/itcc.png`,
+              },
+            },
+            datePublished: '2024-01-01',
+            dateModified: new Date().toISOString(),
+          }),
+        },
+      ],
+    }
+  },
 })
 
 function Process() {
@@ -686,7 +713,9 @@ function Process() {
                       <div className="w-10 h-10 rounded-lg bg-[#000080]/10 flex items-center justify-center text-[#000080] font-bold">
                         1
                       </div>
-                      <h5 className="font-bold text-gray-900">Work Report Grading</h5>
+                      <h5 className="font-bold text-gray-900">
+                        Work Report Grading
+                      </h5>
                     </div>
                     <span className="text-2xl font-bold text-[#000080]">
                       20%
@@ -772,7 +801,9 @@ function Process() {
                       <div className="w-10 h-10 rounded-lg bg-[#000080]/10 flex items-center justify-center text-[#000080] font-bold">
                         5
                       </div>
-                      <h5 className="font-bold text-gray-900">Logbook Entries</h5>
+                      <h5 className="font-bold text-gray-900">
+                        Logbook Entries
+                      </h5>
                     </div>
                     <span className="text-2xl font-bold text-[#000080]">
                       10%

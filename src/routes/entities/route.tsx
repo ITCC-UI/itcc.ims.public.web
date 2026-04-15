@@ -3,7 +3,7 @@ import { api } from '@/utils/api'
 import { FacultiesResponse } from '@/utils/types'
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
-import { env } from '../../../env'
+import { SITE_CONFIG, generateBreadcrumbSchema } from '@/utils/seo'
 
 const fetchFaculties = createServerFn({ method: 'GET' }).handler(async () => {
   const data = await api.get<FacultiesResponse>(
@@ -14,7 +14,6 @@ const fetchFaculties = createServerFn({ method: 'GET' }).handler(async () => {
 })
 
 export const Route = createFileRoute('/entities')({
-  
   loader: () => fetchFaculties(),
   component: Entities,
   head: ({ loaderData }) => {
@@ -27,6 +26,11 @@ export const Route = createFileRoute('/entities')({
         0,
       ) ?? 0
 
+    const breadcrumbSchema = generateBreadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Faculties & Departments', url: '/entities' },
+    ])
+
     return {
       meta: [
         {
@@ -37,6 +41,11 @@ export const Route = createFileRoute('/entities')({
           content: `Explore ${facultyCount} faculties and ${totalDepartments} departments offering SIWES industrial training at University of Ibadan. From Engineering to Arts, Law to Agriculture - find your field.`,
         },
         {
+          name: 'keywords',
+          content:
+            'UI faculties, SIWES departments, University of Ibadan colleges, engineering SIWES, computing industrial training, pharmacy SIWES, law industrial attachment, agriculture training UI, faculty of sciences, faculty of engineering',
+        },
+        {
           property: 'og:title',
           content: `All UI Faculties (${facultyCount}) Participating in SIWES - ITCC`,
         },
@@ -45,7 +54,10 @@ export const Route = createFileRoute('/entities')({
           content: `${facultyCount} faculties, ${totalDepartments} departments, 100% academic coverage. Discover industrial training opportunities across every field at University of Ibadan.`,
         },
         { property: 'og:image', content: '/engine.webp' },
-        { property: 'og:url', content: `${env.PUBLIC_SITE_URL}/entities` },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: 'UI Faculties and Departments' },
+        { property: 'og:url', content: `${SITE_CONFIG.url}/entities` },
         { property: 'og:type', content: 'website' },
         { name: 'twitter:card', content: 'summary_large_image' },
         {
@@ -58,10 +70,32 @@ export const Route = createFileRoute('/entities')({
             'From Computing to Pharmacy, Engineering to Social Sciences - 3,000+ students annually gaining industry experience',
         },
         { name: 'twitter:image', content: '/engine.webp' },
+      ],
+      links: [{ rel: 'canonical', href: `${SITE_CONFIG.url}/entities` }],
+      scripts: [
         {
-          name: 'keywords',
-          content:
-            'UI faculties, SIWES departments, University of Ibadan colleges, engineering SIWES, computing industrial training, pharmacy SIWES, law industrial attachment, agriculture training UI',
+          type: 'application/ld+json',
+          children: JSON.stringify(breadcrumbSchema),
+        },
+        {
+          type: 'application/ld+json',
+          children: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: `UI Faculties and Departments - ${facultyCount} Faculties, ${totalDepartments} Departments`,
+            description: `Explore ${facultyCount} faculties and ${totalDepartments} departments offering SIWES at University of Ibadan`,
+            url: `${SITE_CONFIG.url}/entities`,
+            mainEntity: {
+              '@type': 'CollegeOrUniversity',
+              name: SITE_CONFIG.university,
+              address: {
+                '@type': 'PostalAddress',
+                addressLocality: SITE_CONFIG.location.city,
+                addressRegion: SITE_CONFIG.location.state,
+                addressCountry: SITE_CONFIG.location.country,
+              },
+            },
+          }),
         },
       ],
     }

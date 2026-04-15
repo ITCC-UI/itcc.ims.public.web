@@ -1,9 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
-import { env } from '../../../env'
 import { api } from '@/utils/api'
 import type { ContributorsResponse } from '@/utils/types'
 import { TeamMemberCard } from '@/components/devs'
+import { SITE_CONFIG, generateBreadcrumbSchema } from '@/utils/seo'
 
 const fetchDeveloperContributors = createServerFn({ method: 'GET' }).handler(
   async () => {
@@ -16,52 +16,67 @@ const fetchDeveloperContributors = createServerFn({ method: 'GET' }).handler(
 )
 
 export const Route = createFileRoute('/devs')({
-
   loader: () => fetchDeveloperContributors(),
   component: Devs,
-  head: () => ({
-    meta: [
-      { title: 'Our Tech Team - Student Developers | ITCC UI' },
-      {
-        name: 'description',
-        content:
-          "Meet the brilliant UI student developers behind ITCC's digital transformation. Built by students, for students - driving innovation in industrial training management.",
-      },
-      {
-        property: 'og:title',
-        content: 'By Students, For Students - ITCC UI Tech Team',
-      },
-      {
-        property: 'og:description',
-        content:
-          'Meet the student innovators revolutionizing SIWES management at University of Ibadan. From design to deployment, building solutions that matter.',
-      },
-      { property: 'og:image', content: '/opadare.jpg' },
-      { property: 'og:url', content: `${env.PUBLIC_SITE_URL}/devs` },
-      { property: 'og:type', content: 'website' },
-      { name: 'twitter:card', content: 'summary_large_image' },
-      {
-        name: 'twitter:title',
-        content: 'ITCC UI Tech Team - Student Innovators',
-      },
-      {
-        name: 'twitter:description',
-        content:
-          '100% student-driven development team making SIWES seamless for thousands of UI students',
-      },
-      { name: 'twitter:image', content: '/opadare.jpg' },
-      {
-        name: 'keywords',
-        content:
-          'UI students, student developers, ITCC team, tech innovation, University of Ibadan developers, student projects Nigeria',
-      },
-    ],
-  }),
+  head: () => {
+    const breadcrumbSchema = generateBreadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Tech Team', url: '/devs' },
+    ])
+
+    return {
+      meta: [
+        { title: 'Our Development Team - Student Developers | ITCC UI' },
+        {
+          name: 'description',
+          content:
+            "Meet the brilliant UI student developers behind ITCC's digital transformation. Built by students, for students - driving innovation in industrial training management.",
+        },
+        {
+          name: 'keywords',
+          content:
+            'UI students, student developers, ITCC team, tech innovation, University of Ibadan developers, student projects Nigeria, react developers, frontend engineers',
+        },
+        {
+          property: 'og:title',
+          content: 'By Students, For Students - ITCC UI Tech Team',
+        },
+        {
+          property: 'og:description',
+          content:
+            'Meet the student innovators revolutionizing SIWES management at University of Ibadan. From design to deployment, building solutions that matter.',
+        },
+        { property: 'og:image', content: '/opadare.jpg' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: 'ITCC UI Development Team' },
+        { property: 'og:url', content: `${SITE_CONFIG.url}/devs` },
+        { property: 'og:type', content: 'website' },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        {
+          name: 'twitter:title',
+          content: 'ITCC UI Tech Team - Student Innovators',
+        },
+        {
+          name: 'twitter:description',
+          content:
+            '100% student-driven development team making SIWES seamless for thousands of UI students',
+        },
+        { name: 'twitter:image', content: '/opadare.jpg' },
+      ],
+      links: [{ rel: 'canonical', href: `${SITE_CONFIG.url}/devs` }],
+      scripts: [
+        {
+          type: 'application/ld+json',
+          children: JSON.stringify(breadcrumbSchema),
+        },
+      ],
+    }
+  },
 })
 
 function Devs() {
   const data = Route.useLoaderData()
-
 
   return (
     <section className="relative py-20 md:py-32 overflow-hidden" id="tech-team">

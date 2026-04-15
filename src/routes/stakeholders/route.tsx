@@ -1,64 +1,67 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { env } from '../../../env'
+import { SITE_CONFIG, generateBreadcrumbSchema } from '@/utils/seo'
 
 export const Route = createFileRoute('/stakeholders')({
   component: Stakeholders,
-  head: () => ({
-    meta: [
-      {
-        title: 'SIWES Stakeholders & Partners - ITCC UI | University of Ibadan',
-      },
-      {
-        name: 'description',
-        content:
-          'Discover the SIWES ecosystem: Federal Government (ITF funding, Decree 47), ITF (policies, allowances, insurance), NUC (standards), UI ITCC (coordination), industry employers (3,000+ partners), and your role as a student. Learn how everyone works together for your success.',
-      },
-      {
-        property: 'og:title',
-        content:
-          'SIWES Stakeholders - The Complete Support Ecosystem | ITCC UI',
-      },
-      {
-        property: 'og:description',
-        content:
-          'Meet the stakeholders behind your SIWES success: Government funding, ITF coordination, NUC standards, UI ITCC support, and 3,000+ industry partners. Everyone plays a role in your training journey.',
-      },
-      {
-        property: 'og:image',
-        content: '/stakeholders.webp',
-      },
-      {
-        property: 'og:url',
-        content: `${env.PUBLIC_SITE_URL}/stakeholders`,
-      },
-      {
-        property: 'og:type',
-        content: 'website',
-      },
-      {
-        name: 'twitter:card',
-        content: 'summary_large_image',
-      },
-      {
-        name: 'twitter:title',
-        content: 'SIWES Stakeholders - Who Supports Your Training',
-      },
-      {
-        name: 'twitter:description',
-        content:
-          'From government funding to industry partners: discover the complete ecosystem supporting UI students through SIWES. Your success is a team effort.',
-      },
-      {
-        name: 'twitter:image',
-        content: '/stakeholders.webp',
-      },
-      {
-        name: 'keywords',
-        content:
-          'SIWES stakeholders, ITF Nigeria, Industrial Training Fund, NUC SIWES, Federal Government SIWES, Decree 47 1971, SIWES partners, industry employers, SIWES coordination, student responsibilities, SIWES allowance, SIWES insurance, University of Ibadan partners, ITCC stakeholders, SIWES ecosystem, training partners Nigeria',
-      },
-    ],
-  }),
+  head: () => {
+    const breadcrumbSchema = generateBreadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Stakeholders', url: '/stakeholders' },
+    ])
+
+    return {
+      meta: [
+        {
+          title:
+            'SIWES Stakeholders & Partners - ITCC UI | University of Ibadan',
+        },
+        {
+          name: 'description',
+          content:
+            'Discover the SIWES ecosystem: Federal Government (ITF funding, Decree 47), ITF (policies, allowances, insurance), NUC (standards), UI ITCC (coordination), industry employers (3,000+ partners), and your role as a student. Learn how everyone works together for your success.',
+        },
+        {
+          name: 'keywords',
+          content:
+            'SIWES stakeholders, ITF Nigeria, Industrial Training Fund, NUC SIWES, Federal Government SIWES, Decree 47 1971, SIWES partners, industry employers, SIWES coordination, student responsibilities, SIWES allowance, SIWES insurance, University of Ibadan partners, ITCC stakeholders, SIWES ecosystem, training partners Nigeria',
+        },
+        {
+          property: 'og:title',
+          content:
+            'SIWES Stakeholders - The Complete Support Ecosystem | ITCC UI',
+        },
+        {
+          property: 'og:description',
+          content:
+            'Meet the stakeholders behind your SIWES success: Government funding, ITF coordination, NUC standards, UI ITCC support, and 3,000+ industry partners. Everyone plays a role in your training journey.',
+        },
+        { property: 'og:image', content: '/stakeholders.webp' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: 'SIWES Stakeholders Ecosystem' },
+        { property: 'og:url', content: `${SITE_CONFIG.url}/stakeholders` },
+        { property: 'og:type', content: 'website' },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        {
+          name: 'twitter:title',
+          content: 'SIWES Stakeholders - Who Supports Your Training',
+        },
+        {
+          name: 'twitter:description',
+          content:
+            'From government funding to industry partners: discover the complete ecosystem supporting UI students through SIWES. Your success is a team effort.',
+        },
+        { name: 'twitter:image', content: '/stakeholders.webp' },
+      ],
+      links: [{ rel: 'canonical', href: `${SITE_CONFIG.url}/stakeholders` }],
+      scripts: [
+        {
+          type: 'application/ld+json',
+          children: JSON.stringify(breadcrumbSchema),
+        },
+      ],
+    }
+  },
 })
 
 function Stakeholders() {

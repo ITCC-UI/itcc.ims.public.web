@@ -1,5 +1,4 @@
 import { Link } from '@tanstack/react-router'
-import React from 'react'
 
 const RotatingLogo = ({ src, alt = 'Logo' }: { src: string; alt: string }) => {
   return (
@@ -59,8 +58,9 @@ export const NotFound = () => {
         </blockquote>
 
         <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed mt-5">
-          Omooooo! The page you're looking for seems to have wandered off campus.
-          It might have been moved, deleted, or perhaps it never existed.
+          Omooooo! The page you're looking for seems to have wandered off
+          campus. It might have been moved, deleted, or perhaps it never
+          existed.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
