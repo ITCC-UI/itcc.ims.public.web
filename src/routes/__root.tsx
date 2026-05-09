@@ -8,7 +8,7 @@ import {
 } from '@/utils/seo'
 
 import appCss from '../styles.css?url'
-import { Footer, Navbar, NotFound } from '@/components/ui'
+import { Footer, Navbar, NotFound } from '@/components/common'
 
 export const Route = createRootRoute({
   head: () => {

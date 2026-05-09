@@ -1,6 +1,6 @@
 import { createRouter } from '@tanstack/react-router'
 import { routeTree } from './routeTree.gen'
-import { NotFound } from './components/ui'
+import { NotFound } from './components/common'
 
 export const getRouter = () => {
   const router = createRouter({
