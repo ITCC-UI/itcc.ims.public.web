@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { BiChevronDown } from 'react-icons/bi'
 import {
   FaFacebook,
@@ -11,6 +11,8 @@ import {
   FaInstagram,
 } from 'react-icons/fa6'
 import { env } from '../../../env'
+
+const WILDCARD_ROUTE = '/*'
 
 const SOCIALS = [
   env.SOCIAL_FACEBOOK && {
@@ -51,30 +53,12 @@ const SOCIALS = [
 ].filter(Boolean) as { link: string; icon: typeof FaFacebook; name: string }[]
 
 const NAVLINKS = [
-  {
-    name: 'home',
-    href: '/',
-  },
-  {
-    name: 'management',
-    href: '/management',
-  },
-  {
-    name: 'training process',
-    href: '/process',
-  },
-  {
-    name: 'stakeholders',
-    href: '/stakeholders',
-  },
-  {
-    name: 'faculties/departments',
-    href: '/entities',
-  },
-  {
-    name: 'devs',
-    href: '/devs',
-  },
+  { name: 'home', href: '/' },
+  { name: 'management', href: '/management' },
+  { name: 'training process', href: '/process' },
+  { name: 'stakeholders', href: '/stakeholders' },
+  { name: 'faculties/departments', href: '/entities' },
+  { name: 'devs', href: '/devs' },
 ]
 
 const PORTALS = [
@@ -83,49 +67,61 @@ const PORTALS = [
   { name: 'departments portal', href: env.DEPARTMENT_PORTAL_URL },
 ]
 
+const safeHref = (href: string | undefined): string =>
+  href?.trim() ? href : WILDCARD_ROUTE
+
 const SocialsDropDown = () => {
   const [isDropDownOpen, setIsDropDownOpen] = useState(false)
 
   return (
-    <div className="relative">
-      <button
-        onClick={() => setIsDropDownOpen(!isDropDownOpen)}
-        className="flex items-center gap-1 cursor-pointer group"
-      >
-        <h3 className="uppercase italic text-xl font-bold underline underline-offset-2 group-hover:text-[#000080] transition-all duration-300">
-          socials
-        </h3>
-
-        <BiChevronDown
-          className={`text-gray-600 text-xl transition-all duration-300 group-hover:text-[#000080]
-            ${isDropDownOpen ? 'rotate-180' : ''}`}
+    <>
+      {isDropDownOpen && (
+        <div
+          className="fixed inset-0 z-40"
+          onClick={() => setIsDropDownOpen(false)}
         />
-      </button>
+      )}
 
-      <div
-        className={`absolute top-full left-0 mt-2 bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 ease-in-out z-50
-          ${isDropDownOpen ? 'max-h-96 opacity-100 visible' : 'max-h-0 opacity-0 invisible'}`}
-      >
-        <ul className="py-2 min-w-[200px]">
-          {SOCIALS.map((social) => {
-            const Icon = social.icon
-            return (
-              <li key={social.name}>
-                <a
-                  href={social.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 px-4 py-2.5 italic hover:bg-gray-100 text-gray-700 hover:text-[#000080] transition-all duration-200 group"
-                >
-                  <Icon className="text-lg group-hover:scale-110 transition-transform duration-200" />
-                  <span className="capitalize">{social.name}</span>
-                </a>
-              </li>
-            )
-          })}
-        </ul>
+      <div className="relative z-50">
+        <button
+          onClick={() => setIsDropDownOpen((prev) => !prev)}
+          className="flex items-center gap-1 cursor-pointer group"
+        >
+          <h3 className="uppercase italic text-xl font-bold underline underline-offset-2 group-hover:text-[#000080] transition-all duration-300">
+            socials
+          </h3>
+          <BiChevronDown
+            className={`text-gray-600 text-xl transition-all duration-300 group-hover:text-[#000080]
+              ${isDropDownOpen ? 'rotate-180' : ''}`}
+          />
+        </button>
+
+        <div
+          className={`absolute top-full left-0 mt-2 bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 ease-in-out
+            ${isDropDownOpen ? 'max-h-96 opacity-100 visible' : 'max-h-0 opacity-0 invisible'}`}
+        >
+          <ul className="py-2 min-w-[200px]">
+            {SOCIALS.map((social) => {
+              const Icon = social.icon
+              return (
+                <li key={social.name}>
+                  <a
+                    href={safeHref(social.link)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsDropDownOpen(false)}
+                    className="flex items-center gap-3 px-4 py-2.5 italic hover:bg-gray-100 text-gray-700 hover:text-[#000080] transition-all duration-200 group"
+                  >
+                    <Icon className="text-lg group-hover:scale-110 transition-transform duration-200" />
+                    <span className="capitalize">{social.name}</span>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
       </div>
-    </div>
+    </>
   )
 }
 
@@ -133,44 +129,52 @@ const PortalsDropDown = () => {
   const [isDropDownOpen, setIsDropDownOpen] = useState(false)
 
   return (
-    <div className="relative">
-      <button
-        onClick={() => setIsDropDownOpen(!isDropDownOpen)}
-        className="flex items-center gap-1 cursor-pointer group"
-      >
-        <h3 className="uppercase italic text-xl font-bold underline underline-offset-2 group-hover:text-[#000080] transition-all duration-300">
-          Portals
-        </h3>
-
-        <BiChevronDown
-          className={`text-gray-600 text-xl transition-all duration-300 group-hover:text-[#000080]
-            ${isDropDownOpen ? 'rotate-180' : ''}`}
+    <>
+      {/* Backdrop */}
+      {isDropDownOpen && (
+        <div
+          className="fixed inset-0 z-40"
+          onClick={() => setIsDropDownOpen(false)}
         />
-      </button>
+      )}
 
-      <div
-        className={`absolute top-full -left-24 px-2 py-3 mt-2 bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 ease-in-out z-50
-          ${isDropDownOpen ? 'max-h-96 opacity-100 visible' : 'max-h-0 opacity-0 invisible'}`}
-      >
-        <ul className="py-2 min-w-50">
-          {PORTALS.map((portal) => {
-            return (
+      <div className="relative z-50">
+        <button
+          onClick={() => setIsDropDownOpen((prev) => !prev)}
+          className="flex items-center gap-1 cursor-pointer group"
+        >
+          <h3 className="uppercase italic text-xl font-bold underline underline-offset-2 group-hover:text-[#000080] transition-all duration-300">
+            Portals
+          </h3>
+          <BiChevronDown
+            className={`text-gray-600 text-xl transition-all duration-300 group-hover:text-[#000080]
+              ${isDropDownOpen ? 'rotate-180' : ''}`}
+          />
+        </button>
+
+        <div
+          className={`absolute top-full -left-24 px-2 py-3 mt-2 bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 ease-in-out
+            ${isDropDownOpen ? 'max-h-96 opacity-100 visible' : 'max-h-0 opacity-0 invisible'}`}
+        >
+          <ul className="py-2 min-w-50">
+            {PORTALS.map((portal) => (
               <li key={portal.name}>
                 <a
-                  href={portal.href}
+                  href={safeHref(portal.href)}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => setIsDropDownOpen(false)}
                   className="uppercase p-2 italic text-sm font-bold text-gray-800 hover:text-[#000080] transition-all duration-300 hover:scale-105 inline-block relative
-              after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#000080] after:transition-all after:duration-300 hover:after:w-full"
+                    after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#000080] after:transition-all after:duration-300 hover:after:w-full"
                 >
                   <span className="capitalize">{portal.name}</span>
                 </a>
               </li>
-            )
-          })}
-        </ul>
+            ))}
+          </ul>
+        </div>
       </div>
-    </div>
+    </>
   )
 }
 
@@ -208,7 +212,14 @@ export const Navbar = () => {
   const leftLinks = NAVLINKS.slice(0, midpoint)
   const rightLinks = NAVLINKS.slice(midpoint)
 
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.classList.toggle('overflow-hidden', isMobileMenuOpen)
+
+   
+    return () => document.body.classList.remove('overflow-hidden')
+  }, [isMobileMenuOpen])
 
   return (
     <nav className="bg-gray-100 shadow-xs fixed w-full top-0 left-0 right-0 z-50">
@@ -223,13 +234,15 @@ export const Navbar = () => {
                 const Icon = social.icon
                 return (
                   <li key={social.name}>
-                    <Link
-                      to={social.link}
-                      className="no-underline group"
+                    <a
+                      href={safeHref(social.link)}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       aria-label={social.name}
+                      className="no-underline group"
                     >
                       <Icon className="text-gray-600 text-xl hover:text-[#000080] hover:scale-125 transition-all duration-300" />
-                    </Link>
+                    </a>
                   </li>
                 )
               })}
@@ -255,12 +268,9 @@ export const Navbar = () => {
               <li key={link.name}>
                 <Link
                   to={link.href}
-                  activeProps={{
-                    className: 'text-[#000080]! after:w-full ',
-                  }}
+                  activeProps={{ className: 'text-[#000080]! after:w-full' }}
                   className="capitalize text-sm font-semibold text-gray-700 transition-all duration-300 hover:text-[#000080] hover:scale-105 inline-block relative
-                  after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#000080] after:transition-all after:duration-300 hover:after:w-full'
-                   "
+                    after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#000080] after:transition-all after:duration-300 hover:after:w-full"
                 >
                   {link.name}
                 </Link>
@@ -270,8 +280,6 @@ export const Navbar = () => {
 
           <div className="relative shrink-0">
             <div className="w-16 h-16 opacity-0 pointer-events-none" />
-
-            {/* Actual logo absolutely positioned over the spacer */}
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
               <div className="w-16 h-16 flex items-center justify-center hover:scale-110 transition-transform duration-300 bg-white rounded-full shadow-md p-2">
                 <img
@@ -288,12 +296,9 @@ export const Navbar = () => {
               <li key={link.name}>
                 <Link
                   to={link.href}
-                  activeProps={{
-                    className: 'text-[#000080]! after:w-full ',
-                  }}
+                  activeProps={{ className: 'text-[#000080]! after:w-full' }}
                   className="capitalize text-sm font-semibold text-gray-700 transition-all duration-300 hover:text-[#000080] hover:scale-105 inline-block relative
-                  after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#000080] after:transition-all after:duration-300 hover:after:w-full'
-                   "
+                    after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#000080] after:transition-all after:duration-300 hover:after:w-full"
                 >
                   {link.name}
                 </Link>
@@ -308,12 +313,19 @@ export const Navbar = () => {
 
         <AnimatedMenuButton
           isOpen={isMobileMenuOpen}
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
         />
       </div>
 
+      {isMobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-40 lg:hidden"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
+
       <div
-        className={`lg:hidden bg-white border-t border-gray-200 overflow-hidden transition-all duration-300 ease-in-out
+        className={`lg:hidden bg-white border-t border-gray-200 overflow-hidden transition-all duration-300 ease-in-out relative z-50
           ${isMobileMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'}`}
       >
         <div className="px-6 py-4">
@@ -338,14 +350,16 @@ export const Navbar = () => {
 
           <div className="space-y-3">
             {PORTALS.map((portal) => (
-              <Link
+              <a
                 key={portal.name}
-                to={portal.href}
+                href={safeHref(portal.href)}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="block uppercase italic text-base font-bold text-gray-800 hover:text-[#000080] transition-all duration-300 py-2"
               >
                 {portal.name}
-              </Link>
+              </a>
             ))}
           </div>
         </div>

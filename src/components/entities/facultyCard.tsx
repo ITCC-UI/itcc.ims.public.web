@@ -27,7 +27,10 @@ export const FacultyCard = ({ faculty }: { faculty: Faculty }) => {
       className="group relative"
       onMouseEnter={() => setIsOpen(true)}
       onMouseLeave={() => setIsOpen(false)}
-      onClick={() => setIsOpen(!isOpen)}
+      onClick={(e) => {
+        e.stopPropagation()
+        setIsOpen((prev) => !prev)
+      }}
     >
       <div className="relative overflow-hidden rounded-2xl bg-white shadow-lg transition-all duration-300 hover:shadow-2xl">
         <div className="relative h-64 overflow-hidden">

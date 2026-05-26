@@ -1,4 +1,4 @@
-import { NotFound } from '@/components/ui'
+import { NotFound } from '@/components/common'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { env } from '../../env'
@@ -38,7 +38,7 @@ export const Route = createFileRoute('/')({
           content:
             'Empowering UI students through SIWES and SWEP programmes. Quality education, hands-on training, and industry-ready skills for the future.',
         },
-        { property: 'og:image', content: '/students.webp' },
+        { property: 'og:image', content: '/itccOffice.webp' },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
         {
@@ -781,7 +781,7 @@ function Home() {
                   href={env.STUDENT_PORTAL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#000080] ..."
+                  className="inline-flex items-center gap-2 text-white px-6 py-3 bg-[#000080] ..."
                 >
                   <span>Experience the Portal</span>
                   <svg

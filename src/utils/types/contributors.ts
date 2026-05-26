@@ -10,6 +10,7 @@ export interface SocialContacts {
 export interface Contributor {
   id: string
   name: string
+  department: string
   category: string
   portrait: string
   roles: string[]

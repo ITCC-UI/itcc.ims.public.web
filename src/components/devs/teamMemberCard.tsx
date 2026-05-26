@@ -47,6 +47,22 @@ const SocialIcons = {
       />
     </svg>
   ),
+
+  Website: (
+    <svg
+      className="w-4 h-4"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+      />
+    </svg>
+  ),
 }
 
 const socialHref = (key: string, value: string) => {
@@ -68,6 +84,7 @@ export const TeamMemberCard = ({
     roles,
     contribution,
     personal_comment,
+    department,
     social_contacts,
   } = contributor
 
@@ -98,13 +115,15 @@ export const TeamMemberCard = ({
         </div>
       </div>
 
-      {/* Body */}
       <div className="flex flex-col flex-1 p-5 gap-3">
-        {/* Name + category */}
-        <div>
+        <div className="flex flex-col gap-1.5 justify-start">
           <h3 className="text-lg font-bold text-gray-900 leading-tight">
             {name}
           </h3>
+
+          <p className="text-xs font-semibold text-[#000080] mt-0.5">
+            {department}
+          </p>
         </div>
 
         {personal_comment && (
@@ -114,7 +133,7 @@ export const TeamMemberCard = ({
               "
             </span>
             <p
-              className={`text-sm text-gray-600 leading-relaxed -mt-2 ${expandedComment ? '' : 'line-clamp-2'}`}
+              className={`text-sm text-gray-600 leading-relaxed whitespace-pre-wrap -mt-2 ${expandedComment ? '' : 'line-clamp-2'}`}
             >
               {personal_comment}
             </p>
@@ -134,7 +153,7 @@ export const TeamMemberCard = ({
             Contribution
           </p>
           <p
-            className={`text-sm text-gray-600 leading-relaxed ${expandedContribution ? '' : 'line-clamp-3'}`}
+            className={`text-sm text-gray-900 leading-relaxed whitespace-pre-wrap ${expandedContribution ? '' : 'line-clamp-3'}`}
           >
             {contribution}
           </p>
@@ -161,7 +180,8 @@ export const TeamMemberCard = ({
                 aria-label={key}
                 className="text-black hover:text-[#000080] transition-colors"
               >
-                {SocialIcons[key as keyof typeof SocialIcons]}
+                {SocialIcons[key as keyof typeof SocialIcons] ??
+                  SocialIcons.Website}
               </a>
             ))}
           </div>
